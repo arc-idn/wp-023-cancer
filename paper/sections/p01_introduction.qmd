@@ -1,0 +1,30 @@
+# Introduction {#sec-intro}
+
+## Cancer in Indonesia and the national health insurance
+
+**Cancer affects hundreds of thousands of people in Indonesia each year, and national estimates indicate a large need for diagnosis and treatment.** For Indonesia in 2024, the Global Cancer Observatory estimated `r N$gco_new$text` new cancer cases, `r N$gco_deaths$text` cancer deaths and `r N$gco_prev5$text` people alive within five years of diagnosis [@gco2024]. Breast cancer ranked first with `r N$gco_breast$text` cases (`r N$gco_breast_pct$text` of all new cases), followed by lung, colorectal, cervical and liver cancer [@gco2024]. The 2018 Basic Health Research survey (Riskesdas) asked respondents whether a doctor had ever diagnosed cancer, providing another view of the burden [@riskesdas2018].
+
+**Cancer cure and control depend on surgery, radiotherapy and drug treatment, and lack of access to any of the three costs lives.** A commission on global cancer surgery estimated that over `r N$sullivan_need$text` of cancer cases need surgery, while fewer than `r N$sullivan_access$text` of patients worldwide receive safe, affordable and timely surgery [@sullivan2015]. A commission on radiotherapy found that radiotherapy is used in more than half of cancer cases in high-income countries, while access worldwide is unacceptably low [@atun2015]. A meta-analysis found that each four-week delay in surgery was associated with a hazard ratio for death of `r N$hanna_lo$text` to `r N$hanna_hi$text` [@hanna2020]. Comorbid disease complicates cancer treatment and raises care costs [@sarfati2016]. A longer journey to a treatment facility is associated with more advanced disease at diagnosis and inappropriate treatment [@ambroggi2015].
+
+**Studies in Indonesia document social and geographic gaps in cancer care within individual diagnoses and settings.** A study of `r N$darmawan_n$text` inpatient claims for patients with cancer in 2017 to 2022 found lower odds of severe disease (adjusted odds ratio `r N$darmawan_sev$text`) and death (`r N$darmawan_death$text`) among formal workers than among members subsidised by the national budget [@darmawan2025]. A registry of `r N$setyawan_n$text` women with breast cancer recorded metastatic disease at diagnosis in `r N$setyawan_met$text` of women, and late-stage diagnosis was associated with lower education and residence outside Java and Bali [@setyawan2023]. Stakeholders in cervical cancer screening identified visual inspection with acetic acid as the most common method and cited limits in the insurance benefit package as a challenge [@ekawati2024]. A cost study at one tertiary hospital found that median hospital costs for breast cancer chemotherapy exceeded reimbursement under the national tariff [@kurniawan2026].
+
+**The national health insurance scheme covers most of the Indonesian population, and little is known from JKN claims about national cancer care.** The social security agency BPJS Kesehatan has operated *Jaminan Kesehatan Nasional* (JKN) since 2014 [@agustina2019; @mboi2018]. A JKN programme manager at BPJS Kesehatan or the Ministry of Health needs to know how many people receive cancer care through JKN and for which cancers. The programme manager also needs to know how patients reach hospital care, what treatment patients receive, how much care costs and whether access is equal between members.
+
+## What claims can and cannot show
+
+**Claims describe only people who reach a covered service and contain no disease stage.** A person appears in claims only when a facility records a diagnosis and submits a claim. People with cancer who were never diagnosed, treated outside the scheme or never coded are absent, so the served population is a floor under the disease. Claims record each patient's route through the health system, diagnoses on each claim, the INA-CBG case-mix package, length of stay, verified amount paid, discharge status, membership segment and province. Claims record no cancer stage, histology or diagnosis date.
+
+**The BPJS Kesehatan Sample Data support a national description of the care paid for by JKN.** The data include a sample of members and sampled members' claims from 2015 to 2024, with weights to project the sample to all members [@fatimah2025]. The paper uses the regular sample, a one per cent household sample, and follows the same members through primary-care and hospital claims for ten years.
+
+## Research questions
+
+The paper answers eight questions. Each question has one results section and is linked to the hypotheses in @sec-framework.
+
+1. **Size and trend.** How many people does JKN serve for cancer each year, which cancers dominate, and how has the number changed from 2015 to 2024?
+2. **Profile and geography.** Who are the patients by age, sex, membership segment and island, and which provinces and districts serve the most and the fewest patients?
+3. **Pathway.** At which level of care do patients meet the scheme, how do patients arrive at the hospital, and how often does the care stay in the district of residence?
+4. **Treatment.** How many patients receive chemotherapy, radiotherapy and surgery, how does the mix differ between cancers, and what do the claims show for children and for palliative care?
+5. **Hospital care and outcomes.** How long do patients stay, which hospitals provide care, how often do patients return within 30 days, how many patients die, and which other conditions accompany cancer?
+6. **Spending.** What does the scheme pay, for which cancers and services, and how concentrated is the spending among patients?
+7. **Inequality.** Does the use of cancer services differ between membership segments and between islands?
+8. **Community gap.** How does the number of patients served compare with the prevalence of diagnosed cancer reported in the community?

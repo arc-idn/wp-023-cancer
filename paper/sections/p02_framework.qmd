@@ -1,0 +1,25 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+## The pathway of a person with cancer in claims
+
+**Claims record people with cancer across five pathway steps, and the framework states what each step should show.** A person with symptoms or a screening result first contacts the scheme in primary care or goes directly to hospital. A Puskesmas or primary clinic (*fasilitas kesehatan tingkat pertama*, FKTP) receives a capitation payment and records some diagnoses. A referral directs the patient to a hospital or another referral facility (*fasilitas kesehatan rujukan tingkat lanjut*, FKRTL). At the hospital, a specialist confirms the diagnosis and provides surgery, chemotherapy or radiotherapy, mostly through repeated outpatient visits. The INA-CBG case-based tariff pays for each visit and admission. Outcomes appear as length of stay, readmission, recorded death and amount paid. The diagram (@fig-framework) shows each step, the hypotheses for each (@tbl-hypotheses) and aspects of disease unrecorded in claims.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**The pathway of care for cancer in JKN: five steps are recorded in claims and the rest is not.** Conceptual diagram, not an estimated model. Upper row: the steps of the pathway with the hypotheses of @tbl-hypotheses that concern the step. Middle row: what the claims record at the step. Dashed box: what no claim records. Source: this study."
+#| fig-width: 8
+#| fig-height: 4.6
+f_framework()
+```
+
+## Hypotheses
+
+**Seven hypotheses state what claims should show if cancer care follows the framework pathway and the scheme reaches all members equally.** The authors wrote the hypotheses after seeing earlier results from the same data and use only descriptive analysis to test the hypotheses. The paper makes no claim of prior registration. The Discussion considers evidence for each hypothesis (@sec-discussion-hyp).
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, the expectation in claims and the evidence the claims cannot supply"
+t_hypotheses()
+```
+
+*Note.* The Discussion considers the hypotheses (@sec-discussion-hyp). *Source:* this study.

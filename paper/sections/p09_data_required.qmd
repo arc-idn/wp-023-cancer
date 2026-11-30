@@ -1,0 +1,13 @@
+# Data still required {#sec-data-required}
+
+**Four kinds of data would change what the claims can say about cancer care.** Linking a cancer registry to the claims would provide stage and date of diagnosis, turning the proxies of late presentation into measures. Annual membership by province, segment and age from the national social security council would replace the national constants that divide the served rates and provide a verified source for every year. Records of drugs and radiotherapy sessions, with treatment intent, would validate the treatment modality identified from package descriptions. Records of care outside the scheme and out-of-pocket payments would show how much care the claims miss.
+
+**Eight named gaps are stated, not estimated.** @tbl-gaps identifies the missing data for each gap.
+
+```{r}
+#| label: tbl-gaps
+#| tbl-cap: "Named gaps in the evidence, stated and not estimated"
+t_gaps()
+```
+
+*Note.* The list records the gaps so later analyses need not identify the same gaps again. *Source:* this study.

@@ -1,0 +1,293 @@
+# Appendix {.unnumbered}
+
+## A.1 Companion tables {#sec-appendix-companions .unnumbered}
+
+Each table lists numbers shown in a Results figure or cited without an accompanying display. Readers can use the tabulated values without extracting numbers from a chart.
+
+```{r}
+#| label: tbl-summary
+#| tbl-cap: "Summary of the main indicators"
+t_summary()
+```
+
+```{r}
+#| label: tbl-sites-total
+#| tbl-cap: "Companion of @fig-sites-total: patients by cancer site, 2015 to 2024, unit is unique patients"
+t_sites_total()
+```
+
+```{r}
+#| label: tbl-sites-year
+#| tbl-cap: "Companion of @fig-sites-year: patients by cancer site and year, unit is unique patients"
+t_sites_year()
+```
+
+```{r}
+#| label: tbl-icd3
+#| tbl-cap: "Companion of @fig-icd3: the twenty most frequent three-character cancer codes, unit is unique patients"
+t_icd3()
+```
+
+```{r}
+#| label: tbl-prev
+#| tbl-cap: "Companion of @fig-prev: served patients and served rate by year, unit is unique patients"
+t_prev()
+```
+
+```{r}
+#| label: tbl-incidence
+#| tbl-cap: "Companion of @fig-incidence: new patients by year of the first claim, unit is unique patients"
+t_incidence()
+```
+
+```{r}
+#| label: tbl-site2024
+#| tbl-cap: "Companion of @fig-site2024: patients by cancer site in 2024, unit is unique patients"
+t_site2024()
+```
+
+```{r}
+#| label: tbl-agesex
+#| tbl-cap: "Companion of @fig-agesex: patients by age group and sex, unit is unique patients"
+t_agesex()
+```
+
+```{r}
+#| label: tbl-island
+#| tbl-cap: "Companion of @fig-island: patients by island of residence, unit is unique patients"
+t_island()
+```
+
+```{r}
+#| label: tbl-prov
+#| tbl-cap: "Companion of @fig-prov: patients by province of residence, unit is unique patients"
+t_prov()
+```
+
+```{r}
+#| label: tbl-deserts
+#| tbl-cap: "Companion of @fig-deserts: patients per 1,000 members by province, 2015 to 2024"
+t_deserts()
+```
+
+```{r}
+#| label: tbl-coverage
+#| tbl-cap: "Companion of @fig-coverage: level of care that recorded each patient, unit is unique patients"
+t_coverage()
+```
+
+```{r}
+#| label: tbl-fktp-year
+#| tbl-cap: "Companion of @fig-fktp-year: primary-care contacts with a cancer code by year, unit is contacts"
+t_fktp_year()
+```
+
+```{r}
+#| label: tbl-fktp-dx
+#| tbl-cap: "Companion of @fig-fktp-dx: primary-care contacts by cancer site, unit is contacts"
+t_fktp_dx()
+```
+
+```{r}
+#| label: tbl-util
+#| tbl-cap: "Companion of @fig-util: visits by level of care and year, unit is visits and contacts"
+t_util()
+```
+
+```{r}
+#| label: tbl-referral
+#| tbl-cap: "Companion of @fig-referral: share of hospital claims with a recorded referral link by year"
+t_referral()
+```
+
+```{r}
+#| label: tbl-ref-gate
+#| tbl-cap: "Companion of @fig-ref-gate: share of hospital claims with a recorded referral link by setting and year"
+t_ref_gate()
+```
+
+```{r}
+#| label: tbl-referrer
+#| tbl-cap: "Companion of @fig-referrer: type of the referring facility, unit is admissions with a recorded referrer"
+t_referrer()
+```
+
+```{r}
+#| label: tbl-mf-prov
+#| tbl-cap: "Companion of @fig-mf-prov: share of member records with a registered facility in the district of residence, by province"
+t_mf_prov()
+```
+
+```{r}
+#| label: tbl-modality-vol
+#| tbl-cap: "Companion of @fig-modality-vol and @fig-modality-pt: claims and spending by treatment modality, unit is claims"
+t_modality_vol()
+```
+
+```{r}
+#| label: tbl-modality-site
+#| tbl-cap: "Companion of @fig-modality-site: core-modality claims by cancer site, unit is claims"
+t_modality_site()
+```
+
+```{r}
+#| label: tbl-paed
+#| tbl-cap: "Companion of @fig-paed-site and @fig-paed-year: patients under 18 years by cancer site and cost"
+t_paed()
+```
+
+```{r}
+#| label: tbl-los
+#| tbl-cap: "Companion of @fig-los: length of stay by cancer site, unit is admissions"
+t_los()
+```
+
+```{r}
+#| label: tbl-class-owner
+#| tbl-cap: "Companion of @fig-hosp-class and @fig-ownership: hospital claims by class and ownership of the hospital, unit is claims"
+t_class_owner()
+```
+
+```{r}
+#| label: tbl-sev-emerg
+#| tbl-cap: "Companion of @fig-severity and @fig-emergency: severity group and emergency admission of hospital claims, unit is claims"
+t_sev_emerg()
+```
+
+```{r}
+#| label: tbl-readmit
+#| tbl-cap: "Companion of @fig-readmit: admissions followed by another admission within 30 days, by cancer site, unit is admissions"
+t_readmit()
+```
+
+```{r}
+#| label: tbl-mort
+#| tbl-cap: "Companion of @fig-mort-site and @fig-deaths-year: deaths by year and by cancer site, unit is patients"
+t_mort()
+```
+
+```{r}
+#| label: tbl-comorbid
+#| tbl-cap: "Companion of @fig-comorbid: recorded comorbidity among patients with a hospital claim, unit is unique patients"
+t_comorbid()
+```
+
+```{r}
+#| label: tbl-comorbid-n
+#| tbl-cap: "Companion of @fig-comorbid-n: number of tracked conditions per patient, unit is unique patients"
+t_comorbid_n()
+```
+
+```{r}
+#| label: tbl-cost-year
+#| tbl-cap: "Companion of @fig-cost-year: spending on cancer in hospital by year, unit is claims and IDR billion"
+t_cost_year()
+```
+
+```{r}
+#| label: tbl-cost-site-setting
+#| tbl-cap: "Companion of @fig-cost-site and @fig-cost-setting: spending of 2024 by cancer site and by setting, unit is patients, claims and IDR billion"
+t_cost_site_setting()
+```
+
+```{r}
+#| label: tbl-cbg
+#| tbl-cap: "Companion of @fig-cbg: the fifteen costliest INA-CBG packages of 2024, unit is claims and IDR billion"
+t_cbg()
+```
+
+```{r}
+#| label: tbl-pareto
+#| tbl-cap: "Companion of @fig-pareto and @fig-cancer-share: concentration of spending and share of hospital spending, 2024"
+t_pareto()
+```
+
+```{r}
+#| label: tbl-ses-rate
+#| tbl-cap: "Companion of @fig-ses-rate: served rate by membership segment, unit is unique patients"
+t_ses_rate()
+```
+
+```{r}
+#| label: tbl-equity-seg
+#| tbl-cap: "Companion of @fig-intensity and @fig-median-cost: intensity of service and cost by subsidy status, unit is unique patients"
+t_equity_seg()
+```
+
+```{r}
+#| label: tbl-island-equity
+#| tbl-cap: "Companion of @fig-island-equity: intensity of service and cost by island, unit is unique patients"
+t_island_equity()
+```
+
+```{r}
+#| label: tbl-conc-index
+#| tbl-cap: "Companion of @fig-conc-index: concentration indices by outcome"
+t_conc_index()
+```
+
+```{r}
+#| label: tbl-ses-test
+#| tbl-cap: "Companion of @fig-ses-test: share of patients ever admitted by membership segment"
+t_ses_test()
+```
+
+```{r}
+#| label: tbl-age-std
+#| tbl-cap: "Companion of @fig-age-std: age composition of each segment against the cohort"
+t_age_std()
+```
+
+```{r}
+#| label: tbl-riskesdas-prov
+#| tbl-cap: "Companion of @fig-riskesdas-scatter and @fig-gap-ratio: community and served prevalence by province, per 1,000"
+t_riskesdas_prov()
+```
+
+*Note.* Table values are weighted by PSTV15 where a weight applies. Amounts are the verified amounts (FKL48). *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## A.2 Corrections to the third edition and the parity of the numbers {#sec-appendix-corrections .unnumbered}
+
+**Every table and figure of the third edition returns the same numbers in this edition; the corrections concern descriptions, district names and statements in the text.** The companion files in the render match the files of the third edition, apart from labels in five files that no longer carry a dash and district names added to one file. The revision history (Appendix A.5) lists the corrections to the third edition itself. These corrections moved the comorbidity shares, the spending of 2015 and 2016, and the consistency check. @tbl-corrections lists each statement from the third edition that changes, old against new.
+
+```{r}
+#| label: tbl-corrections
+#| tbl-cap: "Statements of the third edition that change in this edition, old against new"
+t_corrections()
+```
+
+*Note.* The numbers in the new column are read from the number register of the render. *Source:* this study.
+
+```{r}
+#| label: tbl-revision-changes
+#| tbl-cap: "Figures of the printed 3 July edition that changed in edition 3, old against new"
+t_revision_changes()
+```
+
+*Note.* Edition 2 is the printed 3 July 2026 edition. Edition 3 is the 7 November 2026 render, on the verified amount (FKL48). *Source:* this study.
+
+**The comparison with the engine bundle is part of the render.** The raw claims of the case patients reproduce the engine cohort, and tables rebuilt from the claims reproduce the printed values (@sec-data-checks). The render writes two comparison tables to the output folder: one compares recomputed values with printed values, and the other compares each cell of the frozen bundle with the raw claims.
+
+## A.3 Where the exhibits of the earlier editions are {#sec-appendix-exhibits .unnumbered}
+
+**Every table and figure of the earlier edition is kept, and @tbl-exhibit-map names the new place of each one.** The numbers behind each exhibit are in the output folder under the file name in the last column. The files retain the names used in the earlier edition, so readers can compare the files one to one.
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of the earlier edition and their place in this paper"
+t_exhibit_map()
+```
+
+*Note.* The executive summary of the earlier edition is replaced by the abstract and @tbl-headline. *Source:* this study.
+
+## A.4 Code map and reproduction path {#sec-appendix-codemap .unnumbered}
+
+`r run_info()`
+
+```{r}
+#| label: tbl-code-map
+#| tbl-cap: "Code map of the analysis folder"
+t_code_map()
+```
+
+*Note.* All paths are relative to the analysis folder. The render needs no database and no password and takes about two minutes. *Source:* this study.

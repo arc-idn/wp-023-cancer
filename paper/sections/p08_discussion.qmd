@@ -1,0 +1,55 @@
+# Discussion {#sec-discussion}
+
+## Principal findings {#sec-discussion-principal}
+
+**JKN serves a growing number of cancer patients, and outpatient treatment, breast cancer and a minority of costly patients shape use and spending.** The served rate rose `r N$rate_fold$text`-fold from `r N$rate15$text` to `r N$rate24$text` per 100,000 members between 2015 and 2024. Spending on the verified amount rose `r N$ct_fold$text`-fold to `r N$ct24$text`, representing `r N$share24$text` of the scheme's hospital spending. Breast cancer accounts for `r N$breast_pct$text` of the patients and `r N$cs_breast$text` of spending in 2024. The costliest 10% of patients account for `r N$par10$text` of spending, while inpatient claims account for `r N$inp_claim_pct$text` of claims and `r N$inp_pct$text` of spending.
+
+**The use of cancer services differs between membership segments and between islands in the direction of the inverse care law. The claims show only in part where the difference occurs along the pathway.** Self-paying members are served at `r N$ses_ratio$text` times the rate of members subsidised by the national budget. Patients in Java average `r N$vis_java$text` visits and patients in Maluku and Papua `r N$vis_mp$text` visits. The served rate varies `r N$desert_ratio$text`-fold between provinces. The concentration index for visits is small (`r N$ci_visits$text`), so the gradient in service use after diagnosis is small compared with the gradient in the served rate.
+
+**The claims show a care system centred on hospital outpatient visits. About three in ten hospital claims record a referral link, and each treatment modality reaches a minority of patients.** Half of the patients (`r N$cov_fkrtl$text`) appear only in hospital claims. Among hospital patients, radiotherapy reaches `r N$pt_radio$text`, surgery or a procedure reaches `r N$pt_surg$text`, and chemotherapy reaches `r N$pt_chemo$text`. The claims record no stage, so the paper cannot determine whether patients reach treatment early or late.
+
+## Comparison with other studies and sources {#sec-discussion-compare}
+
+**The mix of cancers in the claims differs from the mix of new cases in the national estimates, with the largest difference for lung cancer.** The Global Cancer Observatory ranks lung cancer second among new cases in Indonesia, at `r N$gco_lung_pct$text` of new cases, and breast cancer first, at `r N$gco_breast_pct$text` [@gco2024]. In the claims, breast cancer accounts for `r N$breast_pct$text` of the patients and lung cancer for `r N$lung_pct$text`, so lung cancer ranks below colorectal and cervical cancer. The number of patients served in 2024 (`r N$w24$text`) equals `r N$served_vs_prev5$text` of the estimated number of people alive within five years of a cancer diagnosis (`r N$gco_prev5$text`). The counts measure different quantities, so the paper avoids subtraction. Claims shares describe patients reaching a coded service. A low share of lung cancer is compatible with late diagnosis, death before treatment or care outside the scheme. The claims cannot distinguish among the three possibilities.
+
+**The small share of patients with radiotherapy agrees in direction with the finding that access to radiotherapy is low worldwide, but the claims cannot measure need.** Radiotherapy is used in more than half of all cancer cases in high-income countries [@atun2015], and `r N$pt_radio$text` of the hospital patients have a claim naming radiotherapy. The classification uses the package description. The classification misses radiotherapy under packages without the matched words, so the paper counts patients with a matching package and cannot count patients who need radiotherapy. Each patient who ever had radiotherapy has many radiotherapy claims (`r N$rt_per_pt$text`), so radiotherapy use is intensive among the few patients who receive it.
+
+**The gradient between membership segments agrees with studies of Indonesian claims and registries, and the claims add the rate of reaching a recorded diagnosis.** An analysis of inpatient claims found higher odds of severe disease and death among members subsidised by the national budget than among formal workers [@darmawan2025]. A breast cancer registry found late-stage diagnosis associated with lower education and residence outside Java and Bali [@setyawan2023]. The served rate of the self-paying segment is `r N$ses_ratio$text` times the rate of the segment subsidised by the national budget. Patients in Maluku and Papua average fewer visits than patients in Java. The claims record no stage, so the paper cannot determine whether later-stage disease in the registry explains the pattern of use. The gradient has the same direction as the inverse care law [@hart1971].
+
+**The concentration of spending in a minority of patients has the shape found for health spending in general.** In the United States in 1996, 5% of the population accounted for the majority of expenditure [@berk2001], while the costliest 5% of cancer patients in 2024 account for `r N$par5$text` of cancer spending. The costliest 10% of cancer patients account for `r N$par10$text`, so the costliest tenth accounts for a majority of spending and the costliest twentieth falls short of a majority. The populations differ, so the comparison concerns only the pattern of concentration.
+
+**The tariff paid is not the cost of care, and the claims cannot show whether the tariff covers the cost.** A cost study of breast cancer chemotherapy in one tertiary hospital found that the median hospital cost exceeded reimbursement under the national tariff [@kurniawan2026]. The mean claim amount fell in nominal terms from `r N$mc15$text` in 2015 to `r N$mc24$text` in 2024, while the number of claims rose `r N$nc_fold$text`-fold, so spending rose through higher claim volume. The claims record payment and contain no hospital costs.
+
+## Interpretation by hypothesis {#sec-discussion-hyp}
+
+**The claims support all seven hypotheses.** @tbl-hyp-read gives the verdict and supporting figures for each hypothesis. A hypothesis is supported when the description agrees with the expectation. The analysis uses no statistical tests of the hypotheses.
+
+```{r}
+#| label: tbl-hyp-read
+#| tbl-cap: "Reading of the seven hypotheses against the claims"
+t_hyp_read()
+```
+
+*Note.* The verdicts describe agreement between the description and the expectation without statistical tests. *Source:* this study.
+
+## Limitations {#sec-discussion-limits}
+
+**A claims database observes served disease and nothing else.** The cohort consists of JKN members who reached a facility and received a coded diagnosis. The analysis provides no information about uninsured people, people with undiagnosed cancer or care outside the scheme. A rising rate means the rate of insured people reaching a coded service rose.
+
+**The claims carry no stage, date of diagnosis or survival, so the paper cannot say whether care is early, timely or effective.** The severity digit of the INA-CBG package grades the hospital episode and is available only for 2015 and 2016. The recorded year of death is crude and uncensored. The proxies of late presentation, first contact by admission and the share of severe casemix are signals, not measures.
+
+**The case definition and classifications rest on codes and free text.** A claim qualifies if any diagnosis field contains a cancer code, so a C code for suspected disease or a history of cancer can qualify the claim. The analysis assigns cancer site by priority and identifies treatment modality from the package description. The diagnosis fields for 2015 and 2016 differ from the diagnosis fields for later years (@sec-data-checks).
+
+**Three tables rest on definitions rebuilt from a written description, and one table comes from an earlier calculation.** The tables rebuilt for readmission, first contact by admission and the referral link match the earlier values apart from `r N$pub_diff$text` cells of the readmission table. The table on the age composition of the segments uses the earlier calculation from the same data without recomputing the values.
+
+**The weights have a long tail and no design-based variance is computed.** The analysis reports weighted point estimates alongside raw counts, without standard errors, because the supplied data lack the primary sampling unit and stratum. The chi-square test treats sampled patients as independent. The small cells, districts with few patients and weighted figures for the eastern provinces are read as magnitudes.
+
+**The two rate denominators have no verified source in the analysis, and the Riskesdas comparison joins quantities from different years.** The annual rate uses national scheme membership as the denominator, while the group rates use weighted members of the sample. The series give different totals for 2024, with `r N$djsn24$text` million for national scheme membership and `r N$memw24$text` million for weighted sample membership.
+
+**No causal claim is supported.** The data are repeated cross-sections of a payment record. The association between membership segment and service use is an association with members' position in the financing system and with all factors correlated with membership position, including income, residence, employment and education. The data measure none of these factors.
+
+## Implications for JKN and programme monitoring {#sec-discussion-implications}
+
+**Six indicators drawn from the claims would enable BPJS Kesehatan and the Ministry of Health to monitor cancer care without new data collection.** The served rate by membership segment and province would show whether the gradient narrows. The share of hospital patients who ever receive radiotherapy, by cancer site, would show whether radiotherapy reaches the sites that need the modality, with cervical and nasopharyngeal cancer first. The share of hospital claims with a recorded referral link would show whether the tiered pathway works for cancer. The share of patients whose first hospital contact is an admission would show whether presentation moves towards earlier contact. Readmission within 30 days, considered with the modality, would show the intensity of cyclical treatment. The spending share of the costliest decile of patients would show how spending is concentrated. Claims already contain the fields for each indicator.
+
+**The findings point to the gradient between segments and islands and to the thin coding of stage and palliative care as the places for a programme to act. The claims do not show whether acting in any place would improve outcomes.** A field for stage at diagnosis in the claims, or a link between the claims and a cancer registry, would turn the proxies into measures. A package for palliative care, or a coded marker, would make palliative care visible. A pilot would test the interpretation by changing the pathway for subsidised members and measuring both the served rate and first contact by admission.

@@ -1,0 +1,578 @@
+# Results {#sec-results}
+
+**The results answer the eight research questions in order.** @tbl-headline summarises the main findings in ten figures. The last column names the section explaining each figure.
+
+```{r}
+#| label: tbl-headline
+#| tbl-cap: "The ten headline figures of the paper"
+t_headline()
+```
+
+*Note.* Spending uses the verified amount (FKL48) in nominal terms. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15; Riskesdas 2018.
+
+## RQ1: How many people does JKN serve for cancer, and how has the number changed? {#sec-results-rq1}
+
+### Patients served per year {#sec-rq1-trend}
+
+**The weighted number of patients served for cancer rose from `r N$w15$text` in 2015 to `r N$w24$text` in 2024; the served rate rose from `r N$rate15$text` to `r N$rate24$text` per 100,000 members.** Patient numbers grew `r N$w_fold$text`-fold while scheme membership grew `r N$mem_fold$text`-fold, so the served rate grew `r N$rate_fold$text`-fold (@fig-prev). The sample counts `r N$raw15$text` patients in 2015 and `r N$raw24$text` patients in 2024, so the rise appears in both unweighted and weighted counts.
+
+```{r}
+#| label: fig-prev
+#| fig-cap: !expr 'paste0("**The served rate rose ", N$rate_fold$text, "-fold over the decade, with a fall in 2020 and 2021 and a steep rise after 2021.** Weighted patients with at least one cancer claim in the year, per 100,000 JKN members. Companion: @tbl-prev. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15; membership of the national social security council.")'
+#| fig-height: 4.3
+f_prev()
+```
+
+**The served rate rose to `r N$rate17$text` per 100,000 in 2017, fell to `r N$rate21$text` in 2021 and then rose beyond the earlier peak.** The served rate fell from `r N$rate19$text` in 2019 to `r N$rate21$text` in 2021, a decline of `r N$pand_drop$text`. The fall coincides with the pandemic. The claims cannot show whether patients postponed care, received a later diagnosis or received treatment outside the scheme. The served rate passed the earlier peak in 2023 and reached `r N$rate24$text` in 2024, `r N$rate24_vs17$text` times the 2017 rate.
+
+**The rates in 2015 and 2016 are low against 2017, and two diagnosis fields without cancer codes in those years explain part of the difference.** The served rates were `r N$rate15$text` in 2015 and `r N$rate16$text` in 2016, compared with `r N$rate17$text` in 2017. The sample counted `r N$raw15$text`, `r N$raw16$text` and `r N$raw17$text` patients, respectively. Two diagnosis fields hold no cancer code in 2015 and 2016 (@sec-data-checks), so the rise from 2016 to 2017 is not interpreted as a rise in disease.
+
+**Three explanations compete for the rise after 2021, and the claims separate the explanations only in part.** Membership growth is excluded because membership is the denominator. A real rise in disease is plausible. Better detection and more complete coding are at least as plausible. The claims hold no stage or date of diagnosis, so the claims cannot distinguish among the explanations.
+
+### New patients each year {#sec-rq1-new}
+
+**Most patients seen in a year are at their first observed claim, so growth reflects the entry of new patients more than the accumulation of the same patients.** A new patient is a member whose first cancer claim in the window falls in the observation year. The analysis excludes 2015 because the definition counts every patient in 2015 as new. In 2024, the weighted count was `r N$new24$text` new patients out of `r N$w24$text` patients served, so `r N$new_share24$text` of patients were new, compared with `r N$new_share17$text` in 2017 (@fig-incidence).
+
+```{r}
+#| label: fig-incidence
+#| fig-cap: !expr 'paste0("**New patients per 100,000 members fell to ", N$inc21$text, " in 2021 and reached ", N$inc24$text, " in 2024.** A patient is counted once, in the year of the first cancer claim; 2015 is excluded because every patient of 2015 is new by construction. Companion: @tbl-incidence. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.3
+f_incidence()
+```
+
+**The new-patient rate stayed below the 2017 peak of `r N$inc17$text` per 100,000 in every later year, even though the served rate in 2023 and 2024 exceeded the 2017 peak.** The new-patient rate was `r N$inc24$text` in 2024 and `r N$inc16$text` in 2016. Patients seen before each year rose from `r N$cont17$text` per 100,000 members in 2017 to `r N$cont24$text` in 2024, so the served rate rose more through the accumulation of patients remaining in care than through new patients arriving. A first appearance in the claims does not mark disease onset because patients already ill in 2015 appear as new when the first claim in the window occurs later.
+
+### Which cancers are served {#sec-rq1-sites}
+
+**Breast cancer is the most frequent cancer in the claims, with `r N$breast_pct$text` of the patients over the decade and `r N$breast_pct24$text` of the patients in 2024.** The group of other sites holds `r N$other_pct$text`, and no other named site exceeds `r N$colorectal_pct$text`. Colorectal cancer (`r N$colorectal_pct$text`), cervical cancer (`r N$cervix_pct$text`), lymphoma (`r N$lymphoma_pct$text`) and lung cancer (`r N$lung_pct$text`) follow breast cancer, with similar shares (@fig-sites-total).
+
+```{r}
+#| label: fig-sites-total
+#| fig-cap: !expr 'paste0("**Breast cancer accounts for ", N$breast_pct$text, " of the patients over the decade, and the group of other sites holds ", N$other_pct$text, ".** Weighted patients by cancer site, 2015 to 2024, in thousands, with the share of all patients. Each patient has one site. Companion: @tbl-sites-total. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 5.4
+f_sites_total()
+```
+
+**Patient numbers rose for every named site, with the largest increase in breast cancer.** The weighted breast cancer count rose from `r N$breast15$text` patients in 2015 to `r N$breast24$text` in 2024, a `r N$breast_fold$text`-fold rise, while the combined count for all other sites rose `r N$nonbreast_fold$text`-fold (@fig-sites-year). The breast cancer share rose from `r N$breast_pct15$text` of patients in 2015 to `r N$breast_pct24$text` in 2024. The rise at one site is compatible with more disease, more detection or more coding. The claims cannot distinguish the explanations.
+
+```{r}
+#| label: fig-sites-year
+#| fig-cap: "**The number of patients rose for every named site from 2015 to 2024, and breast cancer rose fastest.** Weighted patients served by cancer site and year, in thousands. Companion: @tbl-sites-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-height: 5.4
+f_sites_year()
+```
+
+**The group of other sites includes common cancers without named categories in the classification.** Soft tissue (C49, `r N$c49_pct$text`), skin that is not melanoma (C44, `r N$c44_pct$text`), skin melanoma (C43, `r N$c43_pct$text`) and ill-defined sites (C76, `r N$c76_pct$text`) are among the twenty most frequent three-character codes (@fig-icd3). Cancers of the lip, brain, rectum and corpus uteri also appear. Code and site rankings differ because each site groups several codes. The breast code (C50) alone represents `r N$c50_pct$text` of patients.
+
+```{r}
+#| label: fig-icd3
+#| fig-cap: "**Breast cancer is the most frequent single code, and soft tissue, skin, ill-defined sites and rectum appear among the codes of the group of other sites.** The twenty most frequent three-character ICD-10 cancer codes, by weighted patients in thousands. Companion: @tbl-icd3. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-height: 5.4
+f_icd3()
+```
+
+**The breast cancer share in the latest year exceeds the decade share, while the ranking of other sites is stable.** In 2024, `r N$breast_pct24$text` of the patients had breast cancer, `r N$colorectal_pct24$text` colorectal cancer, `r N$lung_pct24$text` lung cancer and `r N$ovary_pct24$text` ovarian cancer (@fig-site2024).
+
+```{r}
+#| label: fig-site2024
+#| fig-cap: !expr 'paste0("**Breast cancer accounts for ", N$breast_pct24$text, " of the patients served in 2024.** Weighted patients served in 2024 by cancer site, in thousands, with the share of all patients of the year. Companion: @tbl-site2024. Source: BPJS Kesehatan Sample Data, regular sample, 2024; weighted by PSTV15.")'
+#| fig-height: 4.7
+f_site2024()
+```
+
+## RQ2: Who are the patients, and where do the patients live? {#sec-results-rq2}
+
+### Age, sex and membership segment {#sec-rq2-profile}
+
+**Women are `r N$fem_pat$text` of the patients against `r N$fem_mem$text` of the members, and the band from 40 to 59 years holds `r N$a4059_pat$text` of the patients against `r N$a4059_mem$text` of the members.** Children under 18 years are `r N$a18_pat$text` of patients versus `r N$a18_mem$text` of members, and adults aged 60 years and over are `r N$a60_pat$text` of patients versus `r N$a60_mem$text` of members (@tbl-table1). The share aged 40 to 59 years is `r N$a4059_f$text` among women against `r N$a4059_m$text` among men (@fig-agesex). The profile reflects the prominence of breast and cervical cancer, both affecting middle-aged women.
+
+```{r}
+#| label: fig-agesex
+#| fig-cap: "**Women aged 40 to 59 years form the largest group of patients.** Weighted patients by age group and sex, in thousands. Companion: @tbl-agesex. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-height: 4.3
+f_agesex()
+```
+
+```{r}
+#| label: tbl-table1
+#| tbl-cap: "Characteristics of the patients and of all members of the regular sample, per cent of each column"
+t_table1()
+```
+
+*Note.* Weighted percentages. FKTP is primary care and FKRTL is hospital care. The diagnostic group is empty for all members. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+**The self-paying segment is over-represented among patients by a factor of `r N$ri_pbpu$text`, and the segments subsidised by the national and local budgets are under-represented, each at `r N$pbi_repr$text` times the share of members.** The self-paying segment (PBPU) accounts for `r N$pbpu_pat$text` of patients and `r N$pbpu_mem$text` of members, while the two subsidised segments together account for `r N$pbi_pat$text` of patients and `r N$pbi_mem$text` of members. Ward class III, the entitlement at the lowest contribution level, covers `r N$w3_pat$text` of patients against `r N$w3_mem$text` of members. The representation pattern is the first sign of inequality described in @sec-results-rq7.
+
+### Island, province and district {#sec-rq2-geo}
+
+**Java holds `r N$java_pct_k$text` of the patients against `r N$java_mem$text` of the members, and Maluku and Papua hold `r N$mp_pct$text` of the patients against `r N$mp_mem$text` of the members.** The shares cover patients and members with a known island. Sumatra accounts for `r N$sum_pct$text` of all patients (@fig-island). West Java, East Java and Central Java, Java's three provinces with the most patients, account for `r N$top3_pct$text` of all patients, and the province of Jakarta adds `r N$jkt_pct$text` (@fig-prov).
+
+```{r}
+#| label: fig-island
+#| fig-cap: !expr 'paste0("**Java holds ", N$java_pct$text, " of the patients, and Maluku and Papua hold ", N$mp_pct$text, ".** Weighted patients by island of residence, 2015 to 2024, in thousands. Companion: @tbl-island. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.1
+f_island()
+```
+
+```{r}
+#| label: fig-prov
+#| fig-cap: !expr 'paste0("**West Java, East Java and Central Java hold ", N$top3_pct$text, " of all patients.** The fifteen provinces with the most weighted patients, 2015 to 2024, in thousands. Companion: @tbl-prov. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 5.0
+f_prov()
+```
+
+**The twenty districts with the most patients hold `r N$dist20_pct$text` of all patients, and `r N$dist_java$text` of the twenty are in Java.** The district ranking starts with `r N$dist1_name$text` at `r N$dist1_wt$text` weighted patients, followed by `r N$dist2_name$text` and `r N$dist3_name$text` (@tbl-district). The districts are populous, so patient counts reflect district size as much as cancer-care rates. The median district count is `r N$dist_med$text` sampled patients, and `r N$dist_lt10$text` districts have fewer than ten.
+
+```{r}
+#| label: tbl-district
+#| tbl-cap: "The twenty districts with the most patients, 2015 to 2024"
+t_district()
+```
+
+*Note.* District names are mapped from the statistics agency (BPS) codes. Each count is of unique patients, sampled and weighted. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+### Provinces with the lowest served rate {#sec-rq2-deserts}
+
+**The served rate of the cohort varies `r N$desert_ratio$text`-fold between provinces, from `r N$desert_lo$text` patients per 1,000 members in `r N$desert_lo_name$text` to `r N$desert_hi$text` in `r N$desert_hi_name$text`.** The six provinces with the lowest rates are `r N$desert_six$text`, with rates from `r N$desert_lo$text` to `r N$desert_six_hi$text` per 1,000 members (@fig-deserts). The rate divides each province's weighted patient count for the decade by the corresponding weighted member count, so a low rate marks a province where few members have a cancer diagnosis in the claims. The claims cannot separate a lack of oncology services, a lack of diagnosis and care sought elsewhere. The ranking is consistent with a concentration of oncology services in Java, a pattern the claims do not measure.
+
+```{r}
+#| label: fig-deserts
+#| fig-cap: !expr 'paste0("**The six provinces with the lowest served rate are ", N$desert_six$text, " and range from ", N$desert_lo$text, " to ", N$desert_six_hi$text, " patients per 1,000 members.** The twelve provinces with the lowest weighted patients per 1,000 provincial members, 2015 to 2024. The bracket gives the ratio to the best province, ", N$desert_hi_name$text, ". Companion: @tbl-deserts. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 5.0
+f_deserts()
+```
+
+
+## RQ3: How do patients reach cancer care, and how often does the care stay in the district? {#sec-results-rq3}
+
+### Levels of care {#sec-rq3-levels}
+
+**Cancer care is centred on hospitals: `r N$cov_fkrtl$text` of the patients appear in hospital claims only, `r N$cov_both$text` appear at both levels and `r N$cov_fktp$text` appear at primary care only.** Primary care therefore records `r N$cov_any_fktp$text` of patients at some point, and hospital care records `r N$cov_any_fkrtl$text` (@fig-coverage). Patients seen only in primary care received a diagnosis or follow-up in primary care and had no hospital claim in the window. The claims cannot show where the primary-care-only patients were treated.
+
+```{r}
+#| label: fig-coverage
+#| fig-cap: "**Half of the patients appear in hospital claims only, and about a third appear at both levels.** Weighted patients by the level of care that recorded the patient, 2015 to 2024, in thousands. Companion: @tbl-coverage. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-height: 4.0
+f_coverage()
+```
+
+**Primary-care contacts with a cancer code rose `r N$fktp_fold$text`-fold, from `r N$fktp15$text` contacts in 2015 to `r N$fktp24$text` in 2024, and breast cancer holds `r N$fktp_breast$text` of the contacts.** Primary care records diagnoses, referrals and supportive care, but does not deliver definitive treatment (@fig-fktp-year). In primary care, leukaemia, colorectal cancer and cervical cancer follow breast cancer, and the group of other sites accounts for `r N$fktp_other$text` of contacts (@fig-fktp-dx).
+
+```{r}
+#| label: fig-fktp-year
+#| fig-cap: !expr 'paste0("**Primary-care contacts with a cancer code rose ", N$fktp_fold$text, "-fold from 2015 to 2024.** Weighted primary-care contacts with a cancer diagnosis, by year, in thousands. Companion: @tbl-fktp-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.1
+f_fktp_year()
+```
+
+```{r}
+#| label: fig-fktp-dx
+#| fig-cap: !expr 'paste0("**Breast cancer holds ", N$fktp_breast$text, " of the primary-care contacts with a cancer code.** Weighted contacts by cancer site at primary care, 2015 to 2024, in thousands. Companion: @tbl-fktp-dx. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.7
+f_fktp_dx()
+```
+
+**Hospital outpatient visits grew `r N$util_out$text`-fold from 2015 to 2024, hospital inpatient visits `r N$util_inp$text`-fold and primary-care contacts `r N$util_fktp$text`-fold.** Weighted hospital outpatient visits rose from `r N$out15$text` to `r N$out24$text`, with `r N$out_per_inp$text` outpatient visits per inpatient admission in 2024 (@fig-util). Repeated outpatient visits for chemotherapy, radiotherapy and follow-up make up most visits.
+
+```{r}
+#| label: fig-util
+#| fig-cap: !expr 'paste0("**Hospital outpatient visits dominate the volume of cancer care and grew ", N$util_out$text, "-fold from 2015 to 2024.** Weighted visits and contacts by level of care and year, in thousands. Companion: @tbl-util. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.3
+f_util()
+```
+
+### Referral {#sec-rq3-referral}
+
+**A link to a primary-care referral is recorded on `r N$ref24$text` of the hospital claims in 2024, against `r N$ref19$text` in 2019 and almost none before 2018.** The share was `r N$ref16$text` in 2016, `r N$ref17$text` in 2017 and `r N$ref18$text` in 2018, so recording of the referral link begins in 2018 and the series says little about earlier years (@fig-referral). The share has remained between `r N$ref_lo$text` and `r N$ref_hi$text` since 2019. Two thirds of hospital claims therefore carry no referral link. An empty referral field can reflect care without a referral, an unrecorded referral or repeated visits by a patient referred once.
+
+```{r}
+#| label: fig-referral
+#| fig-cap: "**A referral link is recorded on about three in ten hospital claims from 2019, and almost none before 2018.** Share of hospital claims of the case patients with the referral field filled, by year, per cent. Companion: @tbl-referral. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-height: 4.0
+f_referral()
+```
+
+**The recorded referral link sits on outpatient claims and not on admissions: `r N$gate_out19$text` of the outpatient claims in 2019 carry the link, against `r N$gate_inp19$text` of the inpatient claims.** The outpatient share was `r N$gate_out24$text` in 2024 and the inpatient share `r N$gate_inp24$text` (@fig-ref-gate). The tiered referral pathway is therefore visible in elective outpatient care but not in admissions, most of which enter without a recorded link. The share measures completeness of referral recording. Patient compliance with the pathway cannot be inferred from the share.
+
+```{r}
+#| label: fig-ref-gate
+#| fig-cap: "**The referral link is recorded on about a third of outpatient claims and on a few per cent of inpatient claims from 2018.** Share of hospital claims with the referral field filled, by setting and year, per cent. The field is empty or almost empty before 2018. Companion: @tbl-ref-gate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-height: 4.1
+f_ref_gate()
+```
+
+**Among the admissions with a recorded referring facility, `r N$referrer_hosp$text` name a hospital, and only `r N$referrer_pusk$text` name a Puskesmas.** General practitioners (`r N$referrer_gp$text`) and primary clinics (`r N$referrer_clinic$text`) follow (@fig-referrer). The claims do not show whether the referring hospital also admits the patient, so the figure cannot measure how often patients move between hospitals.
+
+```{r}
+#| label: fig-referrer
+#| fig-cap: !expr 'paste0("**Hospitals are the recorded referrers of ", N$referrer_hosp$text, " of the admissions.** Share of inpatient claims with a recorded referring facility, by type of the facility, per cent. Companion: @tbl-referrer. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-height: 3.8
+f_referrer()
+```
+
+**Most referrals stay in the district: `r N$refgeo_same$text` of the admissions with a recorded referrer are in the same district as the referrer, `r N$refgeo_cross$text` in another district of the same province and `r N$refgeo_prov$text` in another province.** Same-district admissions account for `r N$refgeo_same_n$text` of `r N$refgeo_tot$text` admissions (@fig-ref-geo). Referrals across provinces are the minority.
+
+```{r}
+#| label: fig-ref-geo
+#| fig-cap: !expr 'paste0("**Of the admissions with a recorded referrer, ", N$refgeo_same$text, " are in the district of the referrer.** Inpatient claims with a recorded referring facility, by the location of the referrer relative to the treating facility, sampled claims. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-height: 3.2
+f_ref_geo()
+```
+
+### Care in the district of residence {#sec-rq3-geo}
+
+**Among all member records of the regular sample, `r N$mf_prov$text` have a registered facility in the province of residence and `r N$mf_kab$text` in the district of residence.** The measure uses the member file and covers every member of the regular sample (@fig-mf-geo). Registration identifies each member's primary-care facility. The member file does not identify the treating hospital or show cancer care in the area of residence, so the figures describe only members’ registered facilities.
+
+```{r}
+#| label: fig-mf-geo
+#| fig-cap: !expr 'paste0("**Among all member records of the regular sample, ", N$mf_prov$text, " have a registered facility in the province of residence and ", N$mf_kab$text, " in the district.** Share of member records with the registered facility in the same province or in the same district as the residence, per cent. All members of the regular sample, not only patients. Source: BPJS Kesehatan Sample Data, regular sample, member file, 2015-2024.")'
+#| fig-height: 3.1
+f_mf_geo()
+```
+
+**The share of member records with a registered facility in the district of residence varies from `r N$mfp_lo$text` in `r N$mfp_lo_name$text` to `r N$mfp_hi$text` in `r N$mfp_hi_name$text`.** The share varies widely between provinces. A low share marks provinces where members register at facilities outside the district (@fig-mf-prov). The share describes members’ primary-care registrations and cannot show how patients with cancer travel.
+
+```{r}
+#| label: fig-mf-prov
+#| fig-cap: !expr 'paste0("**The share of member records with a registered facility in the district of residence varies from ", N$mfp_lo$text, " to ", N$mfp_hi$text, " between provinces.** Share of member records whose registered facility is in the district of residence, by province of residence, per cent. Provinces with at least 100 member records. Companion: @tbl-mf-prov. Source: BPJS Kesehatan Sample Data, regular sample, member file.")'
+#| fig-height: 5.2
+f_mf_prov()
+```
+
+## RQ4: Which treatment do patients receive? {#sec-results-rq4}
+
+### Chemotherapy, radiotherapy and surgery {#sec-rq4-modality}
+
+**Of the patients with a hospital claim, `r N$pt_surg$text` ever have a claim for surgery or a procedure, `r N$pt_chemo$text` for chemotherapy and `r N$pt_radio$text` for radiotherapy.** The base is the `r N$n_fkrtl$text` patients with a cancer claim in hospital, and a patient can receive more than one modality (@fig-modality-pt). The analysis identifies modality from the INA-CBG package description, so the analysis misses a treatment when the description lacks the matched words. Radiotherapy reaches the smallest share of patients, unlike the finding that radiotherapy is used in more than half of all cancer cases in high-income countries [@atun2015]. The comparison is limited because the paper counts patients with a package naming radiotherapy, not patients who need radiotherapy.
+
+```{r}
+#| label: fig-modality-pt
+#| fig-cap: !expr 'paste0("**Surgery or a procedure reaches ", N$pt_surg$text, " of the hospital patients, chemotherapy ", N$pt_chemo$text, " and radiotherapy ", N$pt_radio$text, ".** Share of patients with a cancer claim in hospital who ever had a claim of the modality, per cent. A patient can have more than one modality. Companion: @tbl-modality-vol. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-height: 3.1
+f_modality_pt()
+```
+
+**Radiotherapy and chemotherapy account for the most claims after the group of other packages, and radiotherapy is billed in many claims per patient.** The sample contains `r N$rt_claims$text` radiotherapy claims, `r N$ct_claims$text` chemotherapy claims and `r N$sg_claims$text` claims for surgery or a procedure (@fig-modality-vol). The sample records `r N$rt_per_pt$text` radiotherapy claims per patient who ever had radiotherapy, consistent with billing by session.
+
+```{r}
+#| label: fig-modality-vol
+#| fig-cap: !expr 'paste0("**Radiotherapy, chemotherapy and surgery or procedures account for most claims that name a treatment.** Weighted claims by treatment modality, 2015 to 2024, in thousands. The group of other packages, ", N$other_mod$text, " of the claims, is not shown. Companion: @tbl-modality-vol. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.0
+f_modality_vol()
+```
+
+**The modality differs between cancers: radiotherapy is the largest modality for cervical cancer (`r N$ms_cerv_rt$text`) and nasopharyngeal cancer (`r N$ms_np_rt$text`), chemotherapy is the largest for leukaemia (`r N$ms_leuk_ct$text`) and for breast cancer (`r N$ms_breast_ct$text`), and surgery or a procedure is the largest for thyroid cancer (`r N$ms_thy_sg$text`).** For each site, the denominator is claims naming chemotherapy, radiotherapy, surgery or a procedure, or diagnostic work (@fig-modality-site). The pattern follows the usual treatment of each cancer, so package descriptions help distinguish the modalities.
+
+```{r}
+#| label: fig-modality-site
+#| fig-cap: "**The modality mix differs between cancers.** Share of the claims of each site that name chemotherapy, radiotherapy, surgery or a procedure, or diagnostic work, per cent. Companion: @tbl-modality-site. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-height: 5.0
+f_modality_site()
+```
+
+### Children and palliative care {#sec-rq4-children}
+
+**Children under 18 years are `r N$paed_pct$text` of the patients, `r N$paed_n$text` sampled patients, and the most frequent cancers of the children are leukaemia and lymphoma.** Among children, leukaemia accounts for `r N$paed_leuk$text`, lymphoma for `r N$paed_lymph$text` and the group of other sites for `r N$paed_other$text` (@fig-paed-site). Breast cancer, rare in children, accounts for `r N$paed_breast$text` of paediatric patients, or `r N$paed_breast_n$text` sampled patients, and the records may reflect birth date or coding errors. Population-based registries report an age-standardised childhood cancer incidence of `r N$ste_wsr$text` per million person-years among children aged 0 to 14 years [@steliarova2017]. The claims cannot be compared with registry rates, and the paper makes no such comparison.
+
+```{r}
+#| label: fig-paed-site
+#| fig-cap: "**Leukaemia and lymphoma are the most frequent named cancers of children under 18 years.** Weighted patients under 18 years by cancer site, 2015 to 2024, in thousands. Companion: @tbl-paed. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-height: 4.5
+f_paed_site()
+```
+
+**New paediatric patients per year fell to `r N$paed21$text` in 2021 and rose to `r N$paed24$text` in 2024.** The count reached `r N$paed17$text` in 2017 and `r N$paed15$text` in 2015 (@fig-paed-year). New patients appear in the claims for the first time.
+
+```{r}
+#| label: fig-paed-year
+#| fig-cap: !expr 'paste0("**New paediatric patients per year fell in the pandemic years and rose again to ", N$paed24$text, " in 2024.** Weighted new patients under 18 years by year of the first claim, in thousands. Companion: @tbl-paed. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 3.8
+f_paed_year()
+```
+
+**Palliative care has almost no footprint in the claims: no INA-CBG package names palliative care, and `r N$z515_n$text` patients carry the diagnosis code Z51.5.** Patients with the code account for `r N$z515_pct$text` of the cohort (@tbl-palliative). The recorded share does not measure palliative need. Palliative care is probably not coded, not paid under a separate package or delivered outside the scheme. The claims cannot distinguish among the explanations.
+
+```{r}
+#| label: tbl-palliative
+#| tbl-cap: "Palliative care in the claims"
+t_palliative()
+```
+
+*Note.* The palliative marker is the diagnosis code Z51.5. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## RQ5: How do hospital care and outcomes look? {#sec-results-rq5}
+
+### Length of stay, hospital class and ownership {#sec-rq5-stay}
+
+**The mean stay of an admission is `r N$los_all$text` days overall, from `r N$los_lo$text` days for breast cancer to `r N$los_hi$text` days for stomach cancer.** Stays are long for liver cancer (`r N$los_liver$text` days), lung cancer (`r N$los_lung$text` days) and leukaemia (`r N$los_leuk$text` days), and shortest for breast cancer and cervical cancer (@fig-los). Length of stay varies by hospital class, from `r N$los_a$text` days in class A hospitals to `r N$los_c$text` days in class C hospitals and `r N$los_d$text` days in class D hospitals. The claims cannot adjust stays for case complexity.
+
+```{r}
+#| label: fig-los
+#| fig-cap: "**Stomach, liver, lung and blood cancers have the longest stays, and breast and cervical cancer the shortest.** Mean length of stay of admissions, in days, by cancer site. Companion: @tbl-los. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-height: 4.7
+f_los()
+```
+
+**Cancer care concentrates in class A and class B hospitals, and public hospitals carry `r N$pub_pct$text` of the claims.** In 2024, class A hospitals accounted for `r N$hcA24$text` of hospital claims, class B hospitals `r N$hcB24$text`, class C hospitals `r N$hcC24$text`, class D hospitals `r N$hcD24$text` and special hospitals `r N$hcS24$text` (@fig-hosp-class). Over the decade, public hospitals accounted for `r N$pub_pct$text` of claims and private hospitals for `r N$priv_pct$text` (@fig-ownership).
+
+```{r}
+#| label: fig-hosp-class
+#| fig-cap: !expr 'paste0("**Class A and class B hospitals carry ", N$hcAB24$text, " of the hospital claims of 2024.** Weighted hospital claims by class of the hospital and year, in thousands. Companion: @tbl-class-owner. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.3
+f_hosp_class()
+```
+
+```{r}
+#| label: fig-ownership
+#| fig-cap: !expr 'paste0("**Public hospitals carry ", N$pub_pct$text, " of the hospital claims.** Weighted hospital claims by ownership of the hospital, 2015 to 2024, in millions. Companion: @tbl-class-owner. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 3.4
+f_ownership()
+```
+
+### Casemix and emergency admission {#sec-rq5-casemix}
+
+**The INA-CBG severity digit grades `r N$sev_none$text` of the claims as other, so the digit cannot be read as a stage.** The remaining claims are graded mild, moderate or severe, and the data contain the digit only for 2015 and 2016 (@fig-severity). The digit grades the complexity of the hospital episode and not the cancer. The share of severity III claims by site and year (@fig-severe) is a share of the numeric codes of 2015 and 2016 and falls to zero from 2017 because the field changed from codes to descriptions.
+
+```{r}
+#| label: fig-severity
+#| fig-cap: !expr 'paste0("**The severity digit grades a small minority of claims, and ", N$sev_none$text, " of the claims carry no grade.** Weighted hospital claims by INA-CBG severity group, 2015 to 2024, in millions. Companion: @tbl-sev-emerg. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 3.4
+f_severity()
+```
+
+```{r}
+#| label: fig-severe
+#| fig-cap: "**The severity III share is below one per cent for every site and falls to zero from 2017.** Share of hospital claims of severity III by cancer site, per cent. The digit exists in the numeric package codes of 2015 and 2016 only. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-height: 4.3
+f_severe()
+```
+
+**Admission through the emergency department is rare: the share of hospital claims that enter through the emergency department never exceeds `r N$ed_max$text` and is `r N$ed24$text` in 2024.** The highest share was in `r N$ed_max_yr$text` (@fig-emergency). Cancer care is mostly scheduled, but the share does not show how many patients present late.
+
+```{r}
+#| label: fig-emergency
+#| fig-cap: "**Emergency admissions are about one per cent of the hospital claims in 2024.** Share of hospital claims of the case patients that enter through the emergency department, by year, per cent. Companion: @tbl-sev-emerg. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-height: 4.0
+f_emergency()
+```
+
+### Readmission and the first contact {#sec-rq5-readmit}
+
+**Of the admissions, `r N$readmit$text` are followed by another admission within 30 days, and the share ranges from `r N$readmit_lo$text` for thyroid cancer to `r N$readmit_hi$text` for colorectal cancer.** The weighted share is `r N$readmit_w$text` (@fig-readmit). The highest shares occur for colorectal cancer, lymphoma and leukaemia, cancers treated in repeated cycles, so the share measures cyclical treatment intensity more than complications of care.
+
+```{r}
+#| label: fig-readmit
+#| fig-cap: "**Colorectal cancer, lymphoma and leukaemia have the highest shares of admissions followed by another admission within 30 days.** Share of admissions followed by another admission within 30 days of discharge, by cancer site, per cent. The share includes scheduled cycles of treatment. Companion: @tbl-readmit. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-height: 4.7
+f_readmit()
+```
+
+**For `r N$first_inp$text` of the patients the first hospital contact in the claims is an admission, with no earlier outpatient or primary-care record.** The weighted share is `r N$first_inp_w$text` (@fig-first-inp). An admission as the first contact signals a symptomatic presentation rather than a screen-detected cancer, but the claims lack the stage needed to confirm that signal.
+
+```{r}
+#| label: fig-first-inp
+#| fig-cap: "**About a third of the patients enter hospital care through an admission.** Share of patients whose first hospital claim is an admission with no earlier outpatient or primary-care record, per cent. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-height: 3.1
+f_first_inp()
+```
+
+### Mortality {#sec-rq5-mortality}
+
+**The member file records a year of death for `r N$death_n$text` of the `r N$n_cohort$text` patients, a crude share of `r N$death_pct$text`, and the share is highest for lung cancer, leukaemia and liver cancer.** Recorded deaths per 1,000 patients were `r N$mort_lung$text` for lung cancer, `r N$mort_leuk$text` for leukaemia and `r N$mort_liver$text` for liver cancer, against `r N$mort_breast$text` for breast cancer and `r N$mort_other$text` for the group of other sites (@fig-mort-site). The shares are crude and cumulative over the window, with no censoring, so each share rises with time since the first claim. Discharge by death appears on `r N$death_hosp$text` hospital claims.
+
+```{r}
+#| label: fig-mort-site
+#| fig-cap: "**Lung cancer, leukaemia and liver cancer have the most recorded deaths per 1,000 patients.** Weighted deaths recorded in the member file per 1,000 patients, by cancer site, crude and cumulative over the window. Companion: @tbl-mort. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-height: 4.7
+f_mort_site()
+```
+
+**Weighted recorded deaths rose from `r N$deaths17$text` in 2017 to `r N$deaths24$text` in 2024.** The member file records the year of death from 2017 (@fig-deaths-year). The rise tracks cohort growth and does not mean cancer became more deadly.
+
+```{r}
+#| label: fig-deaths-year
+#| fig-cap: "**Recorded deaths of the patients rose from 2017 to 2024 with the growth of the cohort.** Weighted patients with a year of death in the member file, by year of death, in thousands. Companion: @tbl-mort. Source: BPJS Kesehatan Sample Data, regular sample, 2017-2024; weighted by PSTV15."
+#| fig-height: 4.0
+f_deaths_year()
+```
+
+### Comorbidity {#sec-rq5-comorbid}
+
+**Of the patients with a hospital claim, `r N$cm_any$text` carry at least one of eight tracked conditions, and respiratory disease (`r N$cm_resp$text`), anaemia (`r N$cm_anaemia$text`) and hypertension (`r N$cm_ht$text`) are the most frequent.** Diabetes (`r N$cm_dm$text`), ischaemic heart disease (`r N$cm_ihd$text`), kidney disorder (`r N$cm_ckd$text`), stroke (`r N$cm_stroke$text`) and liver disease (`r N$cm_liver$text`) follow (@fig-comorbid). The share uses the `r N$n_hosp$text` patients with a hospital claim because diagnosis fields were scanned only for those patients.
+
+```{r}
+#| label: fig-comorbid
+#| fig-cap: "**Respiratory disease, anaemia and hypertension are the most frequent recorded conditions of the patients.** Share of the patients with a hospital claim who carry the condition in the admission diagnosis or the secondary diagnoses, per cent. Companion: @tbl-comorbid. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-height: 4.3
+f_comorbid()
+```
+
+**Of the patients with a hospital claim, `r N$cm0$text` carry none of the conditions, `r N$cm1$text` carry one, `r N$cm2$text` carry two and `r N$cm3$text` carry three or more.** The condition count is exact because a missing diagnosis field is treated as no diagnosis (@fig-comorbid-n). Comorbidity complicates the choice of treatment and raises the cost of care for patients with cancer [@sarfati2016].
+
+```{r}
+#| label: fig-comorbid-n
+#| fig-cap: "**Half of the patients carry none of the eight tracked conditions, and about one in ten carries three or more.** Share of the patients with a hospital claim by number of tracked conditions, per cent. Companion: @tbl-comorbid-n. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-height: 3.4
+f_comorbid_n()
+```
+
+
+## RQ6: What does the scheme pay for cancer care? {#sec-results-rq6}
+
+### Spending per year {#sec-rq6-growth}
+
+**Spending on cancer in hospital rose from `r N$ct15$text` in 2015 to `r N$ct24$text` in 2024, a `r N$ct_fold$text`-fold rise on the verified amount, and the cohort spending of the decade is `r N$ct_total$text`.** The amounts are nominal national projections of the verified amount of claims, without adjustment for prices (@fig-cost-year). Spending in the sample was `r N$ct15_s$text` in 2015 and `r N$ct24_s$text` in 2024. Spending rose after 2021 as the served rate rose. The 2015 and 2016 amounts are not comparable with later years in one respect: the paper's case definition selects the claims, and diagnosis fields in the first two years hold fewer cancer codes (@sec-data-checks).
+
+```{r}
+#| label: fig-cost-year
+#| fig-cap: !expr 'paste0("**Spending on cancer in hospital rose ", N$ct_fold$text, "-fold from 2015 to 2024, with a fall in 2020 and a steep rise after 2021.** National projection of the verified amount (FKL48) of hospital claims with a cancer code, by year, in IDR trillion, nominal. The shaded band marks the pandemic years. Companion: @tbl-cost-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.1
+f_cost_year()
+```
+
+**The mean amount of a claim fell from `r N$mc15$text` in 2015 to `r N$mc24$text` in 2024, so the rise of spending is a rise of the number of claims.** The sample has `r N$nc15$text` claims in 2015 and `r N$nc24$text` in 2024, a `r N$nc_fold$text`-fold rise. The median claim amount fell from `r N$med15$text` in 2015 to `r N$med24$text` in 2024 and remained near IDR 0.4 million each year from 2017. The lower mean amount is consistent with a shift towards outpatient claims with low tariffs (@sec-rq3-levels).
+
+### Spending by cancer, setting and package {#sec-rq6-where}
+
+**Breast cancer takes `r N$cs_breast$text` of the spending of 2024, and the group of other sites, colorectal cancer, lung cancer and cervical cancer follow.** Spending on breast cancer was `r N$cs_breast_bn$text`, and spending on the group of other sites was `r N$cs_other_bn$text` (@fig-cost-site). Cancer spending equals patient numbers multiplied by cost per patient. Cervical cancer, leukaemia and nasopharyngeal cancer have the highest mean cost per patient.
+
+```{r}
+#| label: fig-cost-site
+#| fig-cap: !expr 'paste0("**Breast cancer takes ", N$cs_breast$text, " of the spending of 2024.** National projection of the verified amount of hospital claims by cancer site, 2024, in IDR trillion. Companion: @tbl-cost-site-setting. Source: BPJS Kesehatan Sample Data, regular sample, 2024; weighted by PSTV15.")'
+#| fig-height: 4.7
+f_cost_site()
+```
+
+**Inpatient claims are `r N$inp_claim_pct$text` of the claims and take `r N$inp_pct$text` of the spending.** The mean claim amounts are `r N$inp_mean$text` for inpatient care and `r N$out_mean$text` for outpatient care, a ratio of `r N$inp_out_ratio$text` (@fig-cost-setting). Outpatient claims, mostly for chemotherapy and radiotherapy, still account for `r N$out_pct$text` of spending because outpatient claims are numerous.
+
+```{r}
+#| label: fig-cost-setting
+#| fig-cap: !expr 'paste0("**Inpatient claims are about a tenth of the claims and take ", N$inp_pct$text, " of the spending.** National projection of the verified amount of hospital claims by setting, 2024, in IDR trillion. Companion: @tbl-cost-site-setting. Source: BPJS Kesehatan Sample Data, regular sample, 2024; weighted by PSTV15.")'
+#| fig-height: 3.1
+f_cost_setting()
+```
+
+**Radiotherapy is the costliest package group, and the fifteen costliest packages take `r N$cbg15_pct$text` of the spending of 2024.** The package for radiotherapy procedures accounts for `r N$cbg1_bn$text`, or `r N$cbg1_pct$text` of spending, across `r N$cbg1_n$text` claims (@fig-cbg). The group of other minor chronic disease accounts for `r N$cbg2_bn$text` across `r N$cbg2_n$text` claims, followed by chemotherapy packages. A package for long-term mechanical ventilation costs `r N$cbg_vent$text` per claim and appears on a handful of claims.
+
+```{r}
+#| label: fig-cbg
+#| fig-cap: "**Radiotherapy procedures and chemotherapy packages take the largest spending of 2024.** The fifteen INA-CBG packages with the largest national projection of the verified amount, 2024, in IDR trillion. Companion: @tbl-cbg. Source: BPJS Kesehatan Sample Data, regular sample, 2024; weighted by PSTV15."
+#| fig-height: 5.0
+f_cbg()
+```
+
+### Concentration of spending and share of hospital spending {#sec-rq6-concentration}
+
+**The costliest 10% of the patients take `r N$par10$text` of the cancer spending, and the costliest 1% take `r N$par1$text`.** The costliest 5% account for `r N$par5$text` of spending and the costliest 20% for `r N$par20$text` (@fig-pareto). Cancer spending is concentrated among a minority of patients, a general feature of health spending. In the civilian population of the United States in 1996, 5% of the population accounted for the majority of the expenditure [@berk2001]. Because populations and years differ, the comparison applies only to the distribution of spending.
+
+```{r}
+#| label: fig-pareto
+#| fig-cap: !expr 'paste0("**The costliest 10% of the patients take ", N$par10$text, " of the spending.** Cumulative share of the spending on cancer in 2024 by the costliest patients, per cent, with the line of an even distribution dashed. Companion: @tbl-pareto. Source: BPJS Kesehatan Sample Data, regular sample, 2024.")'
+#| fig-height: 4.1
+f_pareto()
+```
+
+**Cancer takes `r N$share24$text` of the hospital spending of the scheme in 2024, IDR `r N$cs24_bn$text` billion of IDR `r N$tot24_bn$text` billion.** The cumulative share over ten years is `r N$share_cum$text` (@fig-cancer-share). Cancer accounts for a modest share of hospital spending, and the share covers patients with a hospital claim carrying a cancer code.
+
+```{r}
+#| label: fig-cancer-share
+#| fig-cap: !expr 'paste0("**Cancer takes ", N$share24$text, " of the hospital spending of the scheme in 2024.** National projection of the verified amount of hospital claims, 2024, in IDR trillion, with the amount for cancer and the amount for every other condition. Companion: @tbl-pareto. Source: BPJS Kesehatan Sample Data, regular sample, 2024; weighted by PSTV15.")'
+#| fig-height: 3.1
+f_cancer_share()
+```
+
+## RQ7: Does the use of cancer services differ between members and between islands? {#sec-results-rq7}
+
+### The served rate by membership segment {#sec-rq7-segment}
+
+**Self-paying members are served at `r N$ses_pbpu$text` patients per 100,000 members over the decade, `r N$ses_ratio$text` times the rate of the members subsidised by the national budget, `r N$ses_apbn$text`.** Non-workers are served at `r N$ses_bp$text`, salaried members at `r N$ses_ppu$text` and members subsidised by the local budgets at `r N$ses_apbd$text` (@fig-ses-rate). The gradient runs in the direction of the inverse care law, the observation that the availability of good care varies inversely with need in the population served [@hart1971]. The claims record who reaches a covered service and cannot show who needs care, so the paper describes an association with membership segment and cannot infer a lack of access.
+
+```{r}
+#| label: fig-ses-rate
+#| fig-cap: !expr 'paste0("**Self-paying members are served at ", N$ses_ratio$text, " times the rate of the members subsidised by the national budget.** Weighted patients per 100,000 weighted members of the segment, 2015 to 2024, cumulative, by membership segment. Companion: @tbl-ses-rate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.1
+f_ses_rate()
+```
+
+**Non-subsidised patients use more services and cost more per patient than subsidised patients.** Non-subsidised patients average `r N$vis_nonpbi$text` visits against `r N$vis_pbi$text` for subsidised patients, and median cost per patient is `r N$mcost_nonpbi$text` against `r N$mcost_pbi$text` (@fig-intensity, @fig-median-cost). The share of patients ever admitted is similar, `r N$inp_nonpbi$text` against `r N$inp_pbi$text`, so the difference lies in outpatient intensity rather than admission. Median cost per patient among non-subsidised patients is `r N$mcost_ratio$text` times the median among subsidised patients.
+
+```{r}
+#| label: fig-intensity
+#| fig-cap: "**Non-subsidised patients average more visits, and the share ever admitted is similar.** Mean visits per patient and share of patients ever admitted, by subsidy status. Companion: @tbl-equity-seg. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-height: 3.4
+f_intensity()
+```
+
+```{r}
+#| label: fig-median-cost
+#| fig-cap: "**The median cost per patient is higher among non-subsidised patients.** Median cost per patient by subsidy status, in IDR million. Companion: @tbl-equity-seg. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-height: 3.1
+f_median_cost()
+```
+
+### Between islands {#sec-rq7-island}
+
+**Patients in Java average `r N$vis_java$text` visits and patients in Maluku and Papua average `r N$vis_mp$text`, and the median cost per patient is `r N$mc_java$text` in Java against `r N$mc_mp$text` in Maluku and Papua.** Sumatra averages `r N$vis_sum$text` visits, and the share ever admitted is `r N$inp_java$text` in Java against `r N$inp_mp$text` in Maluku and Papua (@fig-island-equity). The Java-to-east gradient describes recorded outpatient use. The claims cannot show whether the gradient reflects limited oncology capacity, care outside the scheme or diagnosis at a later stage.
+
+```{r}
+#| label: fig-island-equity
+#| fig-cap: "**Patients in Java average the most visits and patients in Maluku and Papua the fewest.** Mean visits per patient and median cost per patient by island of residence. Companion: @tbl-island-equity. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-height: 4.0
+f_island_equity()
+```
+
+### Formal measures of the gradient {#sec-rq7-formal}
+
+**The concentration index of the visit count is `r N$ci_visits$text`, so visits concentrate slightly among the better-off segments, and the index of the share ever admitted is `r N$ci_inp$text`, close to zero.** A positive index means the outcome concentrates among higher-ranked segments (@fig-conc-index). The index measures inequality only among patients already in the claims. The served rate in @fig-ses-rate describes inequality in reaching a diagnosis.
+
+```{r}
+#| label: fig-conc-index
+#| fig-cap: !expr 'paste0("**The concentration index is ", N$ci_visits$text, " for the visit count and ", N$ci_inp$text, " for the share ever admitted.** Concentration index of the weighted outcome, with the membership segment as the rank, from the poorest to the richest segment. A positive value means that the outcome concentrates among the better-off segments. Companion: @tbl-conc-index. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 3.6
+f_conc_index()
+```
+
+**The share of patients ever admitted differs by segment, from `r N$inp_ppu$text` among salaried members to `r N$inp_bp$text` among non-workers, and the difference is statistically significant and small.** The chi-square statistic is `r N$chisq$text` with `r N$chidf$text` degrees of freedom, and Cramer's V is `r N$cramer$text` (@fig-ses-test). The test treats sampled patients as independent and overstates precision; the small V means the segment explains little of the variation.
+
+```{r}
+#| label: fig-ses-test
+#| fig-cap: !expr 'paste0("**The share of patients ever admitted ranges from ", N$inp_ppu$text, " to ", N$inp_bp$text, " between segments.** Weighted share of patients ever admitted, by membership segment, per cent. Chi-square ", N$chisq$text, " with ", N$chidf$text, " degrees of freedom and Cramer''s V ", N$cramer$text, ". Companion: @tbl-ses-test. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 3.8
+f_ses_test()
+```
+
+**The age composition of the patients differs little between the subsidised segments and the self-paying segment.** Ratios of each segment's age composition to the cohort's are `r N$as_apbn$text` for members subsidised by the national budget, `r N$as_apbd$text` for members subsidised by local budgets and `r N$as_pbpu$text` for the self-paying segment (@fig-age-std). Patients are older among salaried members (`r N$as_ppu$text`) and younger among non-workers (`r N$as_bp$text`). The ratios come from an earlier calculation of the same data and were not recomputed for the report.
+
+```{r}
+#| label: fig-age-std
+#| fig-cap: "**The age composition of the patients of the subsidised and the self-paying segments is close to the composition of the whole cohort.** Ratio of the age composition of each segment to the age composition of the cohort, standardised to the age structure of the population of 2020. Values above one mark an older composition. The ratios are from an earlier calculation of the same data, not recomputed for this report. Companion: @tbl-age-std. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-height: 3.8
+f_age_std()
+```
+
+## RQ8: How does the number of patients served compare with the community? {#sec-results-rq8}
+
+**The Riskesdas survey of 2018 gives a community prevalence of `r N$rk_comm$text` per 1,000 for cancer ever diagnosed by a doctor. The patients served over the decade are `r N$rk_cum$text` per 1,000 members, `r N$rk_ratio$text` times the community figure.** For the community estimate, `r N$rk_yes$text` of `r N$rk_denom$text` respondents answered yes, and the prevalence uses the survey weight. The served rate in 2024 is `r N$rk_2024$text` per 1,000 members, `r N$rk_ratio24$text` times the community figure (@fig-riskesdas-nat). The denominators and years differ. The community figure is a self-reported point prevalence in 2018, while the served figure counts every patient with a claim over ten years. The ratio indicates direction only and cannot measure a gap.
+
+```{r}
+#| label: fig-riskesdas-nat
+#| fig-cap: !expr 'paste0("**The patients served over the decade are ", N$rk_ratio$text, " times the community prevalence of 2018.** Prevalence per 1,000: community prevalence of cancer ever diagnosed by a doctor in Riskesdas 2018, patients served per 1,000 members in 2024, and patients served over 2015 to 2024. The denominators and the years differ, and the figures are not subtractable. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; Riskesdas 2018, B10B04, weighted.")'
+#| fig-height: 3.2
+f_riskesdas_nat()
+```
+
+**The ratio of the served to the community prevalence varies between provinces from `r N$gap_lo$text` in `r N$gap_lo_name$text` to `r N$gap_hi$text` in `r N$gap_hi_name$text`, with a median of `r N$gap_med$text`.** Community and served prevalences rise together across provinces (@fig-riskesdas-scatter), while a low ratio marks a province where claims are close to self-reported prevalence (@fig-gap-ratio). A low ratio can mean limited reach of the claims, high community prevalence or care outside the scheme. The data cannot distinguish the three explanations. @tbl-riskesdas-prov gives the figures for each province.
+
+```{r}
+#| label: fig-riskesdas-scatter
+#| fig-cap: "**Served and community prevalence per 1,000 rise together across provinces.** Patients served per 1,000 members over 2015 to 2024 against the community prevalence of cancer ever diagnosed in Riskesdas 2018, by province, coloured by island. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; Riskesdas 2018, B10B04, weighted."
+#| fig-height: 4.7
+f_riskesdas_scatter()
+```
+
+```{r}
+#| label: fig-gap-ratio
+#| fig-cap: !expr 'paste0("**The ratio of served to community prevalence is lowest in ", N$gap_lo_name$text, " and ", N$gap_lo2_name$text, ".** The twenty provinces with the lowest ratio of the patients served per 1,000 members to the community prevalence per 1,000. A low ratio means that the served prevalence is close to the community prevalence. Companion: @tbl-riskesdas-prov. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; Riskesdas 2018, B10B04, weighted.")'
+#| fig-height: 5.0
+f_gap_ratio()
+```

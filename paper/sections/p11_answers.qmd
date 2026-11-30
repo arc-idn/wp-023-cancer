@@ -1,0 +1,17 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1, size and trend.** The weighted number of patients served rose from `r N$w15$text` in 2015 to `r N$w24$text` in 2024, and the served rate rose from `r N$rate15$text` to `r N$rate24$text` per 100,000 members, a `r N$rate_fold$text`-fold rise. The rate fell in 2020 and 2021 and passed the earlier peak in 2023. Breast cancer is the most frequent cancer and accounts for `r N$breast_pct$text` of patients. Among patients in 2024, `r N$new_share24$text` had a first observed claim during the year.
+
+**RQ2, profile and geography.** Women account for `r N$fem_pat$text` of patients, compared with `r N$fem_mem$text` of members. The self-paying segment is over-represented by a factor of `r N$ri_pbpu$text`. Java accounts for `r N$java_pct_k$text` of patients with a known island. The served rate is `r N$desert_ratio$text` times higher in `r N$desert_hi_name$text` than in `r N$desert_lo_name$text`.
+
+**RQ3, pathway.** Of the patients, `r N$cov_fkrtl$text` appear only in hospital claims and `r N$cov_both$text` appear at both levels. In 2024, `r N$ref24$text` of hospital claims record a referral link. Among admissions with a recorded referrer, `r N$refgeo_same$text` are in the referrer's district.
+
+**RQ4, treatment.** Among hospital patients, `r N$pt_surg$text` ever have a claim for surgery or a procedure, `r N$pt_chemo$text` for chemotherapy and `r N$pt_radio$text` for radiotherapy. Children under 18 years account for `r N$paed_pct$text` of patients. A palliative care code is recorded for `r N$z515_n$text` patients.
+
+**RQ5, hospital care and outcomes.** The mean stay is `r N$los_all$text` days. Of the admissions, `r N$readmit$text` are followed by another admission within 30 days. The member file records a death for `r N$death_pct$text` of patients. Among patients with a hospital claim, `r N$cm0$text` have none of the eight tracked conditions recorded.
+
+**RQ6, spending.** Spending on the verified amount rose from `r N$ct15$text` in 2015 to `r N$ct24$text` in 2024, representing `r N$share24$text` of the scheme's hospital spending. Inpatient claims account for `r N$inp_pct$text` of spending and the costliest 10% of patients for `r N$par10$text`.
+
+**RQ7, inequality.** The served rate of the self-paying segment is `r N$ses_ratio$text` times the rate of the segment subsidised by the national budget. Patients in Java average `r N$vis_java$text` visits, compared with `r N$vis_mp$text` in Maluku and Papua. The concentration index for visits is `r N$ci_visits$text`.
+
+**RQ8, community gap.** Over the decade, patients served number `r N$rk_cum$text` per 1,000 members, compared with a community prevalence of `r N$rk_comm$text` per 1,000, a ratio of `r N$rk_ratio$text`. The ratio varies between provinces from `r N$gap_lo$text` to `r N$gap_hi$text`.

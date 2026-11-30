@@ -1,0 +1,90 @@
+# Data {#sec-data}
+
+## Source and sample design {#sec-data-source}
+
+**The analysis uses the regular sample of the BPJS Kesehatan Sample Data, a one per cent household sample of JKN members. Unless stated otherwise, every figure is weighted to national projections.** For each year from 2015 to 2024, the sample data contain one member file, one hospital-claims file (FKRTL) and one primary-care-claims file (FKTP). The regular sample holds `r N$n_members$text` unique members in `r N$n_hh$text` households, with an average of `r N$hh_ratio$text` members per household. A ratio above two confirms whole-household enrolment by the regular sample and supports annual trends, served rates and comparisons between patients and all members (@tbl-design). Each record's weight is in field PSTV15. Weighted figures describe the population served by the scheme, not a count of cases in the sample. The tables show the sample count beside the weighted count where both matter.
+
+```{r}
+#| label: tbl-design
+#| tbl-cap: "Design of the regular sample, 2024"
+t_design()
+```
+
+*Note.* The units are sample members and households. *Source:* BPJS Kesehatan Sample Data, regular sample.
+
+```{r}
+#| label: fig-members
+#| fig-cap: !expr 'paste0("**The weighted regular sample grows from ", N$memw15$text, " million members in 2015 to ", N$memw24$text, " million in 2024.** Weighted members of the regular sample in the years covered by the summary tables, in millions. The summary tables cover seven of the ten years. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-height: 4.1
+f_members()
+```
+
+## Cohort and case definition {#sec-data-cohort}
+
+**A patient is a member with at least one claim carrying an ICD-10 code from C00 to C97 for a malignant neoplasm. The cohort holds `r N$n_cohort$text` patients among `r N$n_members$text` sampled members.** A hospital claim qualifies when any diagnosis field, FKL15A, FKL16, FKL17A or FKL18, or the list of secondary diagnoses (SDX), carries the code. A primary-care contact qualifies when diagnosis field FKP15 carries the code. Among sampled members, `r N$n_fkrtl$text` patients have the code on a hospital claim and `r N$n_fktp$text` patients have the code at primary care. The cohort consists of patients who qualify by either or both routes, and the routes overlap (@tbl-cohort-flow). The cohort represents `r N$n_wt_cohort$text` weighted patients over the decade. The cohort has `r N$n_rows$text` cancer-coded hospital claims and primary-care contacts.
+
+```{r}
+#| label: tbl-cohort-flow
+#| tbl-cap: "From the sampled members to the analytic cohort"
+t_cohort_flow()
+```
+
+*Note.* Unique sampled people. The routes overlap, so the cohort counts each person only once. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**Benign and uncertain neoplasms, a history of cancer and screening codes do not qualify as cases for the cohort.** The codes D00 to D48 (benign, in situ and uncertain neoplasms) appear for `r N$n_benign$text` sampled patients, Z85 (a personal history of malignant disease) for `r N$n_hist$text` patients, and Z08 and Z12 (follow-up and screening for neoplasms) for `r N$n_screen$text` patients. The listed codes do not qualify a patient for the cohort (@tbl-excluded). The exclusion prevents screening contacts and benign disease from inflating the served population.
+
+```{r}
+#| label: tbl-excluded
+#| tbl-cap: "Neoplasm codes excluded from the cohort"
+t_excluded()
+```
+
+*Note.* The unit is sampled patients with the code. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**The analysis uses a fixed priority order to assign one cancer site per patient from the diagnosis codes, so every patient appears once in the site tables.** The twelve named sites are breast (C50), cervix (C53), lung and bronchus (C33 and C34), colorectum (C18 to C21), nasopharynx (C11), leukaemia (C90 to C96), lymphoma (C81 to C88), liver (C22), stomach (C16), prostate (C61), thyroid (C73) and ovary (C56), in priority order. Every other C code falls in the group of other sites. The classification assigns patients with both a breast code and a lung code to breast cancer, so lower-ranked sites are undercounted among patients with two cancers. The group of other sites accounts for `r N$other_pct$text` of the patients because the classification names only twelve sites.
+
+**The claims record no stage of disease. The only grading is the severity digit of the INA-CBG package.** The severity digit is the last character of the package code in field FKL19A and grades only the complexity of the hospital episode. From 2017, the field contains package descriptions without the digit, so the digit is available only for 2015 and 2016 (@sec-rq5-casemix).
+
+**The cohort is the served population and is not a measure of prevalence.** The data record the fraction of people with cancer who reached a facility, received a coded diagnosis and generated a claim. The claims contain no diagnosis date or pathology, so the paper cannot establish how or when the diagnosis was made. Every statement about a first appearance describes the first claim in the window and not the start of the disease.
+
+## Definitions and measures {#sec-data-measures}
+
+**A single definition fixes the denominator and weight for each measure.** @tbl-measures lists the measures used in the results.
+
+```{r}
+#| label: tbl-measures
+#| tbl-cap: "Measures, definitions and denominators"
+t_measures()
+```
+
+*Note.* Field names are those of the BPJS Kesehatan Sample Data. *Source:* this study.
+
+## What the data checks found {#sec-data-checks}
+
+**A second count from individual claim rows reproduces the cohort in the summary tables exactly, so both counts cover the same patients.** The claims were cleaned before the first count in the summary tables. The second count used individual rows for hospital claims of case patients (`r N$n_claims_raw$text` claims of `r N$n_hosp$text` patients) and primary-care contacts of the cohort, without any further decisions. The recount recovered the same `r N$n_cohort$text` patients.
+
+**The diagnosis fields differ between years, so the first two years may count fewer patients than the later years.** The admission diagnosis FKL15A is empty in 2015 and 2016. The principal diagnosis FKL17A holds no cancer code in either year. In both years, cancer codes therefore appear in FKL16, FKL18 and SDX (@tbl-fields). The case definition checks all five fields, so the cohort is complete for the available fields. A claim cannot be identified as cancer-coded if the only cancer code would have appeared in an empty field. The served rate of 2015 and 2016 is therefore read as a comparison and not as a level.
+
+```{r}
+#| label: tbl-fields
+#| tbl-cap: "Hospital claims of the case patients with a cancer code, by diagnosis field and year"
+t_fields()
+```
+
+*Note.* The unit is hospital claims. A claim can carry a cancer code in multiple fields, so adding field counts does not give the number of claims with a code. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024, raw hospital claims of the case patients.
+
+**The readmission, referral gate and late-presentation tables reproduce the values from an earlier calculation of the same data, with small differences in a few cells.** Only the earlier values were available. Definitions were reconstructed from the written description, and the recalculated values were checked against every earlier value. Of `r N$pub_n$text` comparable cells, `r N$pub_same$text` are identical. The `r N$pub_diff$text` cells with differences are all in the readmission table and differ by at most `r N$pub_maxdiff$text` units.
+
+**The tables pass the consistency checks.** The six arithmetic checks cover whether the strata sum to the cohort, weighted counts exceed raw counts, percentages for each characteristic in the table of patient characteristics (@tbl-table1) sum to 100, the cohort count exceeds the count of patients with a hospital claim, the Pareto shares are monotone, and percentages in the readmission, severity, referral and comorbidity tables lie between 0 and 100. All six checks pass (@tbl-validator).
+
+```{r}
+#| label: tbl-validator
+#| tbl-cap: "Numeric consistency checks of the tables"
+t_validator()
+```
+
+*Note.* Each row states the expected value. *Source:* this study.
+
+**The annual national served rate and the group rates require different denominators.** The annual national served rate divides the weighted patients by the scheme's national membership for the year. The national social security council (DJSN) published membership figures from `r N$djsn15$text` million members in 2015 to `r N$djsn24$text` million in 2024. Rates by province, segment and island use the weighted members of the sample in the same group as the denominator. The weighted sample represents `r N$memw24$text` million members in 2024. The paper does not verify either series against a second source, so every rate is a comparison and not a national level.
+
+**The weights have a long tail.** Weights among cohort patients range from `r N$w_min$text` to `r N$w_max$text`, with a median of `r N$w_med$text`. One sampled patient in a thinly sampled stratum can therefore contribute a large weighted count. A weighted figure based on fewer than about thirty sampled patients is read as an order of magnitude.

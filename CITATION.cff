@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Cancer in Indonesia’s JKN, 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/23/"
+repository-code: "https://github.com/arc-idn/wp-023-cancer"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Non-Communicable Diseases"
+abstract: "Cancer affects hundreds of thousands of people in Indonesia each year, and national estimates indicate a large need for diagnosis and treatment (International Agency for Research on Cancer, 2026). Jaminan Kesehatan Nasional (JKN), the national health insurance scheme, covers most of the Indonesian population. Little is known from JKN claims about the number of people receiving cancer care, the cancers most often recorded, patients’ routes into hospital care, care costs or equality of access between members. The analysis described cancer in JKN claims from 2015 to 2024. Eight questions covered the size and trend of the population served, patient profile and geography, care pathways and treatment, hospital care and outcomes, spending, inequality and the difference from community prevalence."
+keywords:
+  - "JKN Services"
+  - "cancer"
+  - "malignant neoplasm"
+  - "oncology cost"
+  - "JKN"
+  - "equity"
+preferred-citation:
+  type: report
+  title: "Cancer in Indonesia’s JKN, 2015-2024"
+  authors:
+    - name: "ARC Research Center, Non-Communicable Diseases"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "23"
+  volume: 1
+  issue: "2"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/23/"
+  license: CC-BY-4.0

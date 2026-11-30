@@ -1,0 +1,122 @@
+---
+title: "Cancer in Indonesia's JKN, 2015-2024"
+subtitle: "How many people are served, how patients reach and use care, what the care costs and whether access is equal"
+author: "ARC Research Center, Non-Communicable Diseases"
+date: "2026-11-26"
+date-format: "D MMMM YYYY"
+pagetitle: "Cancer in Indonesia's JKN, 2015-2024 | ARC Institute"
+---
+
+```{=html}
+<!--
+==============================================================================
+Cancer in Indonesia's National Health Insurance (JKN), 2015-2024  (canonical paper, English)
+
+HOW TO RUN IN RSTUDIO
+  1. Open NCD-J-01.Rproj (in the parent folder) in RStudio.
+  2. Open this file, analysis/report_cancer_jkn_EN.qmd, and press Render (or run quarto render report_cancer_jkn_EN.qmd in the analysis
+     folder). Output: analysis/report_cancer_jkn_EN.html. The numbers behind every exhibit go to analysis/outputs/tables/, one workbook of
+     them to analysis/outputs/tables_cancer.xlsx, and the register of every number in the text to analysis/outputs/_numbers.csv. The render
+     takes about two minutes and needs no database and no password.
+  The paper starts from the 72 aggregate tables of the engine run of 18 July 2026 (cancer_jkn_aggregates.rds), the cost tables on the verified
+  amount (cancer_jkn_cost_fkl48.rds) and the Riskesdas 2018 counts (data/riskesdas2018_b10b04_province.csv), and from the raw hospital claims
+  and primary-care contacts of the case patients in data/raw/ (written once by R/00_extract.R, which needs database read access and is run by
+  an authorised person). The render checks the raw claims against the engine before it uses them.
+
+FLOW
+  cancer_jkn_aggregates.rds, cancer_jkn_cost_fkl48.rds   the aggregate tables of the engine (list A) and the cost tables (kept at these paths
+                                                          because other scripts read them)
+  data/riskesdas2018_b10b04_province.csv                  counts of Riskesdas 2018 "ever diagnosed with cancer", by province (R/00_riskesdas.R)
+  data/frozen/published_2026-07-03/                       printed values of the 3 July edition for the tables whose code was not kept
+  data/published_values.csv                               printed cost, comorbidity and Pareto values of the 3 July edition
+  data/xwalk_bps_kemendagri.csv                           names of the districts for the area codes of the statistics agency
+  data/raw/                                               raw hospital claims and primary-care contacts of the case patients (R/00_extract.R)
+  R/01_clean.R, R/02_tables.R, R/03_raw.R                 load, label, rebuild the missing tables and recompute from the raw claims
+  R/04_setup.R to R/12_revisions.R                        setup, load, house style, number register, figures, tables, workbook, revisions
+  sections/*.qmd                                          the chapters of the paper
+  references.bib, R/apa.csl                               the sources and their style
+  R/sql_engine/                                           the database engines that wrote the bundles (kept for the record, not run)
+  outputs/                                                everything the render writes
+==============================================================================
+-->
+```
+
+```{r}
+#| label: setup
+#| include: false
+# Setup of the render: stops unless the render runs in the analysis folder (Quarto runs the chunks of a document in the folder of the
+# document), then runs the steps of the paper in order. Reads the data and R/ folders; writes outputs/.
+stopifnot(file.exists("report_cancer_jkn_EN.qmd"))
+source(file.path("R", "04_setup.R"))          # step 4: packages, options, ARC style
+source(file.path("R", "05_load.R"))           # step 5: list A, raw claims, cost, comorbidity, readmission; diagnosis fields
+source(file.path("R", "06_house.R"))          # step 6: chart colours, chart theme, helpers of the exhibits
+source(file.path("R", "07_text_helpers.R"))   # step 7: number register, run information
+source(file.path("R", "08_numbers.R"))        # step 8: every number quoted in the text, registered once
+source(file.path("R", "09_figures.R"))        # step 9: figures
+source(file.path("R", "10_tables.R"))         # step 10: tables
+source(file.path("R", "11_workbook.R"))       # step 11: companion workbook
+knitr::opts_chunk$set(dev = "svglite", fig.ext = "svg", fig.align = "center", out.width = "100%")   # vector figures
+```
+
+::: {.edition-line}
+**Edition 6, 26 November 2026.**
+
+**Author and analysis:** ARC Research Center, Non-Communicable Diseases.
+:::
+
+# Abstract {.unnumbered}
+
+**Background.** Cancer affects hundreds of thousands of people in Indonesia each year, and national estimates indicate a large need for diagnosis and treatment [@gco2024]. *Jaminan Kesehatan Nasional* (JKN), the national health insurance scheme, covers most of the Indonesian population. Little is known from JKN claims about the number of people receiving cancer care, the cancers most often recorded, patients' routes into hospital care, care costs or equality of access between members. The analysis described cancer in JKN claims from 2015 to 2024. Eight questions covered the size and trend of the population served, patient profile and geography, care pathways and treatment, hospital care and outcomes, spending, inequality and the difference from community prevalence.
+
+**Methods.** The analysis used the regular sample of the BPJS Kesehatan Sample Data (about one per cent of members), weighted to national projections. A patient was a member with at least one claim coded ICD-10 C00 to C97. The cohort included `r N$n_cohort$text` patients among `r N$n_members$text` sampled members. The analysis described patients served per 100,000 members, cancer site, level of care and referral, and treatment modality. Among `r N$n_hosp$text` patients with a hospital claim, the analysis described length of stay, readmission, recorded death and comorbidity. The analysis also described hospital spending on the verified amount, inequality by membership segment and island, and the difference from diagnosed cancer prevalence in the 2018 Riskesdas survey. A second count from individual claims reproduced the summary-table cohort. The rebuilt definitions matched `r N$pub_same$text` of `r N$pub_n$text` values from an earlier calculation of the same data. The descriptive analysis interprets the exhibits in light of the framework's seven hypotheses.
+
+**Findings.** The weighted number of patients served rose from `r N$w15$text` in 2015 to `r N$w24$text` in 2024, while the served rate rose from `r N$rate15$text` to `r N$rate24$text` per 100,000 members. Breast cancer accounted for `r N$breast_pct$text` of patients. Hospital claims alone recorded `r N$cov_fkrtl$text` of patients. Among hospital patients, `r N$pt_surg$text` had a claim for surgery or a procedure, `r N$pt_chemo$text` for chemotherapy and `r N$pt_radio$text` for radiotherapy. The share of admissions followed by another admission within 30 days was `r N$readmit$text`. Spending on the verified amount reached `r N$ct24$text` in 2024, equal to `r N$share24$text` of the scheme's hospital spending, and the costliest 10% of patients accounted for `r N$par10$text` of spending. The served rate for self-paying members was `r N$ses_ratio$text` times the rate for members subsidised by the national budget, while the served rate varied `r N$desert_ratio$text`-fold between provinces. Over the decade, JKN served `r N$rk_cum$text` patients per 1,000 members, against a community prevalence of `r N$rk_comm$text` per 1,000.
+
+**Interpretation.** **JKN pays for a growing volume of cancer care, centred on hospital outpatient treatment, and use differs between membership segments and islands in the direction of the inverse care law.** The served rate is a floor under the disease because people who are undiagnosed or treated outside the scheme are absent. Claims record no stage, diagnosis date or survival, so the analysis cannot establish whether care is early or effective. Radiotherapy reaches few patients, and claims record almost no palliative care. The served rate in 2015 and 2016 is low against 2017 because two diagnosis fields contain no cancer code in those years. The rate denominators lack a verified source, so the rates support comparisons but cannot establish national levels. The served rate by membership segment and province, the share of hospital patients with radiotherapy, the share of hospital claims with a referral link and the share of spending taken by the costliest patients would show whether access improves.
+
+**Keywords:** cancer; national health insurance; claims data; radiotherapy; health care costs; health inequality; Indonesia; JKN
+
+{{< include sections/p01_introduction.qmd >}}
+
+{{< include sections/p02_framework.qmd >}}
+
+{{< include sections/p03_data.qmd >}}
+
+{{< include sections/p05_methods.qmd >}}
+
+{{< include sections/p06_results.qmd >}}
+
+{{< include sections/p08_discussion.qmd >}}
+
+{{< include sections/p09_data_required.qmd >}}
+
+{{< include sections/p11_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/p10_appendix.qmd >}}
+
+## A.5 Revision history {#sec-appendix-revisions .unnumbered}
+
+**The paper is revised in numbered editions, and the table lists what changed in each edition.** The numbers of the tables and figures in the rows of the earlier editions are the numbers of those editions (Appendix A.3).
+
+```{r}
+#| label: revision-history
+#| results: asis
+#| echo: false
+# Revision history table. Editions 1 to 3 are as published; the row of edition 4 lists what changed in this edition. Reads R/12_revisions.R and
+# the number register; writes nothing.
+source(file.path("R", "12_revisions.R"))
+cat(paste(c("| Edition | Date | What changed |", "|---|---|---|", ROWS_OLD, row4, row5, row6), collapse = "\n"), "\n")
+```
+
+```{r}
+#| label: write-outputs
+#| include: false
+# Closing steps: the register of every number quoted in the text (outputs/_numbers.csv) and the companion workbook (outputs/tables_cancer.xlsx).
+write_numbers()
+write_workbook()
+```

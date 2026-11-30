@@ -1,0 +1,6 @@
+"Stage","Patients (raw sample)"
+"Regular-sample member population",2590751
+"Has ≥1 FKRTL claim (all causes)",976214
+"Patients with ≥1 cancer claim (C00-97) in FKRTL",31010
+"Patients with ≥1 cancer claim in FKTP",19382
+"ANALYTIC COHORT, ≥1 cancer claim (FKTP/FKRTL)",36589
